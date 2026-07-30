@@ -1,0 +1,35 @@
+services:
+  frontend:
+    build: ./frontend
+    container_name: zen-frontend
+    ports:
+      - "5173:5173"
+    networks:
+      - zen
+  backend:
+    build: ./backend
+    container_name: zen-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017/zen_journal
+    depends_on:
+      - mongodb
+    networks:
+      - zen
+  mongodb:
+    image: mongo:latest
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    networks:
+      - zen
+    volumes:
+      - mongo-data:/data/db
+    
+networks:
+  zen:
+    driver: bridge
+volumes:
+  mongo-data:
+    driver: local
